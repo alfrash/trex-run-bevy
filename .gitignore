@@ -1,0 +1,10 @@
+/target
+android/app/src/main/jniLibs/
+/build
+.gradle
+.idea
+.DS_Store
+build
+.cxx
+local.properties
+*.so

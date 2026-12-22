@@ -1,0 +1,52 @@
+plugins {
+    alias(libs.plugins.android.application)
+}
+
+android {
+    namespace 'org.bevyengine.example'
+    compileSdk 37
+
+    defaultConfig {
+        applicationId 'org.ahmed.bevy'
+        minSdk 34
+        targetSdk 37
+        versionCode 1
+        versionName "1.0"
+        // set up targets
+        ndk {
+            abiFilters 'arm64-v8a'
+        }
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+    }
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    buildFeatures {
+        prefab true
+    }
+    sourceSets {
+        main {
+            assets.srcDirs += files('../../assets')
+            res.srcDirs += files('../../assets/android-res')
+        }
+    }
+    ndkVersion = '30.0.16248370'
+    buildToolsVersion = '36.0.0'
+}
+
+dependencies {
+
+    implementation libs.appcompat
+    implementation libs.material
+    implementation libs.games.activity
+    testImplementation libs.junit
+    androidTestImplementation libs.ext.junit
+    androidTestImplementation libs.espresso.core
+}
