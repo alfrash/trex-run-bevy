@@ -1,5 +1,6 @@
 use bevy::prelude::*;
 
+// add game configurations
 #[derive(Resource)]
 struct GameConfig {
     ground_y: f32,
